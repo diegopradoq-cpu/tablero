@@ -80,10 +80,6 @@
       "nombre": "Cripto",
       "feeds": [
         [
-          "CoinDesk",
-          "https://www.coindesk.com/arc/outboundfeeds/rss/"
-        ],
-        [
           "Cointelegraph",
           "https://cointelegraph.com/rss"
         ],
