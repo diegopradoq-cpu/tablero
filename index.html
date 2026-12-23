@@ -314,7 +314,7 @@ function spark(s, up, w=110, h=28){ if(!s||s.length<2) return ""; const mn=Math.
   const c=up?"var(--up)":"var(--down)";
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polygon points="0,${h} ${pts.join(" ")} ${w},${h}" fill="${c}" opacity=".12"/><polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="1.6"/></svg>`; }
 const fmt = n => Number(n).toLocaleString("es-PE",{maximumFractionDigits:2});
-const bullets = t => (t||"").split("\n").map(l=>l.replace(/^[\s*•\-]+/,"").trim()).filter(Boolean);
+const bullets = t => (t||"").split("\n").map(l=>l.replace(/^[\s*•\-]+/,"").replace(/\*+/g,"").trim()).filter(Boolean);
 const TITULOS = {hoy:"Hoy",noticias:"Noticias",mercados:"Mercados",guardados:"Guardados",tareas:"Tareas",pendientes:"Pendientes"};
 
 const icons={hoy:'<path d="m3 10 9-7 9 7v11H3z M9 21v-8h6v8"/>',noticias:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M8 18h8"/>',mercados:'<path d="M3 3v18h18M6 15l4-5 4 3 6-8"/>',guardados:'<path d="M6 3h12v18l-6-4-6 4z"/>',tareas:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m7 10 2 2 4-5M8 16h8"/>',pendientes:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'};

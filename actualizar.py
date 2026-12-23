@@ -1,4 +1,4 @@
-"""Actualiza RSS y cotizaciones; resume con LM Studio o, si se pide, Gemini.
+"""Actualiza RSS y cotizaciones; resume con la IA local (Qwen4, puerto 8135) o, si se pide, Gemini.
 
 Uso:  python actualizar.py [--sin-ia | --ia-nube]
 Escribe data/publico.js (noticias + mercados). Lo privado (Gmail, pendientes) vive
@@ -24,8 +24,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 RAIZ = Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0 (tablero-diego)"}
-LM_URL = "http://localhost:1234/v1/chat/completions"
-MODELO = "qwen/qwen3.5-9b"
+LM_URL = "http://127.0.0.1:8135/v1/chat/completions"
+MODELO = "qwen4-35b-a3b"
 SISTEMA_RESUMEN = "Eres un editor de noticias conciso. Respondes en español."
 GEMINI_SEGUNDOS = 225  # Presupuesto compartido de descubrimiento, pausas y resúmenes.
 
@@ -176,14 +176,16 @@ def pedido_resumen(tema):
     return (
         f"Tema: {tema['nombre']}. Con estos titulares recientes escribe un resumen en español de 3 a 4 "
         "viñetas (máx. 25 palabras cada una) de lo más importante. Solo usa lo que está en el texto; "
-        "no inventes cifras ni hechos. Conserva en inglés los nombres propios y términos técnicos.\n\n" + base
+        "no inventes cifras ni hechos. Escribe todo en español, traduciendo también los titulares y los términos "
+        "técnicos que tengan traducción; deja en inglés solo nombres propios de personas, empresas y productos. "
+        "Texto plano, sin asteriscos ni negritas.\n\n" + base
     )
 
 
 def resumir(tema):
     """Resumen en español de los titulares. Solo usa lo que dicen los feeds."""
     cuerpo = {
-        "model": MODELO, "temperature": 0.2, "max_tokens": 600, "reasoning_effort": "none",
+        "model": MODELO, "temperature": 1.0, "top_p": 0.95, "top_k": 20, "max_tokens": 8000, "reasoning_effort": "high",
         "messages": [
             {"role": "system", "content": SISTEMA_RESUMEN},
             {"role": "user", "content": pedido_resumen(tema)},
@@ -341,7 +343,7 @@ def main():
                 if t["items"]:
                     t["resumen"] = resumir(t)
         except (urllib.error.URLError, OSError, KeyError):
-            aviso_ia = "IA local apagada: sin resúmenes (ejecutar ia-local\\INICIAR-IA.bat)"
+            aviso_ia = "IA local apagada: sin resúmenes (ejecutar ia-local\\INICIAR-QWEN.bat)"
 
     datos = {
         "actualizado": datetime.now(timezone.utc).isoformat(),

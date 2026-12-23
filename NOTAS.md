@@ -1,6 +1,6 @@
 # Tablero de Diego
 Noticias (IA, tecnología, bolsa, política mundial), mercados, guardados, tareas y pendientes.
-- `ABRIR.bat`: actualiza datos (RSS + cotizaciones + resumen con LM Studio) y abre el servidor local.
+- `ABRIR.bat`: actualiza datos (RSS + cotizaciones + resumen con la IA local, Qwen4) y abre el servidor local.
 - `feeds.json`: fuentes y watchlist; editar aquí.
 - `data/publico.js` (generado) se publica; `data/privado.js` (Gmail/Calendar/pendientes) NUNCA se publica.
 - `preparar_publico.py` arma el HTML público cifrado; GitHub Actions lo publica en GitHub Pages.
@@ -49,7 +49,7 @@ El plan gratis de Netlify asigna 300 créditos al mes y cada deploy de producci�
 ## Refresco en la nube (26 oct 2026)
 
 - El workflow de GitHub Actions ejecuta `actualizar.py --ia-nube`, luego `preparar_publico.py` y publica el HTML cifrado en GitHub Pages. Si no obtiene ninguna noticia ni cotización, falla y no despliega; los fallos parciales se muestran como avisos.
-- Los resúmenes en la nube usan Gemini; el modo local predeterminado sigue usando LM Studio.
+- Los resúmenes en la nube usan Gemini; el modo local predeterminado usa Qwen4 en el puerto 8135 (`ia-local\INICIAR-QWEN.bat`).
 - Crear una clave en https://aistudio.google.com/apikey y guardarla como secreto de Actions `GEMINI_API_KEY`.
 - El secreto es opcional: sin él se publica sin resúmenes y sin aviso de IA.
 - Si Gemini falla, los demás temas continúan y aparece un único aviso: `Resumen IA no disponible para: IA, Bolsa` (según los temas afectados).
